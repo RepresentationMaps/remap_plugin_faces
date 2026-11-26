@@ -69,6 +69,9 @@ public:
   void initialize() override;
   void storeEntitiesRelationships(
     std::map<std::string, std::map<std::string, std::string>> relationships_matrix) override;
+
+  double gaze_length_ = 2.0;
+  double gaze_aperture_ = 0.7;
 };
 }    // namespace plugins
 }  // namespace remap

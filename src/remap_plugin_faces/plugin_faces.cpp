@@ -63,8 +63,8 @@ void PluginFaces::representGaze(
     gaze_translation.y,
     gaze_translation.z);
   semantic_map_->insertSemanticCone(
-    0.7,
-    2.0,
+    gaze_aperture_,
+    gaze_length_,
     gaze_direction,
     std::string("gaze_") + gaze_id,
     *regions_register_,
@@ -74,6 +74,16 @@ void PluginFaces::representGaze(
 void PluginFaces::initialize()
 {
   RCLCPP_INFO(node_ptr_->get_logger(), "PluginFaces initializing");
+
+  // The gaze cone is rebuilt every cycle: its volume (~ length^3) dominates
+  // the grid at fine voxel sizes, so size it to the scene.
+  auto descriptor = rcl_interfaces::msg::ParameterDescriptor{};
+  descriptor.description = "Length of people's gaze cones (m)";
+  node_ptr_->declare_parameter("plugin/faces/gaze_length", 2.0, descriptor);
+  descriptor.description = "Aperture of people's gaze cones (rad)";
+  node_ptr_->declare_parameter("plugin/faces/gaze_aperture", 0.7, descriptor);
+  gaze_length_ = node_ptr_->get_parameter("plugin/faces/gaze_length").as_double();
+  gaze_aperture_ = node_ptr_->get_parameter("plugin/faces/gaze_aperture").as_double();
 
   hri_executor_ = rclcpp::executors::MultiThreadedExecutor::make_shared();
   hri_node_ = rclcpp::Node::make_shared("hri_node_remap_plugin_faces");
