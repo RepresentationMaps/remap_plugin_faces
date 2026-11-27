@@ -2,8 +2,8 @@
 Changelog for package remap_plugin_faces
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.6.0 (2026-11-27)
+------------------
 * faces: perspective taking with oro:sees / oro:looksAt between agents
   - `<agent> oro:sees <X>` for what shares voxels with the agent's gaze cone,
   instead of `<X> isInFoV gaze\_<face id>` (not an oro property, reversed,
