@@ -4,6 +4,32 @@ Changelog for package remap_plugin_faces
 
 Forthcoming
 -----------
+* faces: perspective taking with oro:sees / oro:looksAt between agents
+  - `<agent> oro:sees <X>` for what shares voxels with the agent's gaze cone,
+  instead of `<X> isInFoV gaze\_<face id>` (not an oro property, reversed,
+  with a region as object).
+  - `<agent> oro:looksAt <X>`: the one seen entity nearest the gaze axis within
+  the new plugin/faces/attention_aperture (default 0.25 rad full angle). A
+  read-only probe of the map's voxels in that narrow cone (no new region,
+  a few thousand voxel reads per person); people's heads and the robot's
+  camera as 0.1 m spheres; among entities the axis goes through, the
+  nearest (occluding) one.
+  - Agents are named after the ROS4HRI person id when the face is associated
+  with a tracked person, the face id otherwise (bare, as world_memory);
+  regions too: face\_<agent>, gaze\_<agent>. `<agent> rdf:type oro:Human`
+  once.
+  - face\_<bob> in alice's cone -> `alice oro:sees bob`; the robot's presence
+  voxel or camera (gaze\_<robot>'s apex, TF of plugin/robot/gaze_frame) in it
+  -> `alice oro:sees reachy`. Region-only entities (gaze\_*, face\_*) are never
+  objects; an agent never sees itself.
+  - Incremental revision on the fact strings themselves (retract first), so
+  retractions are exactly the asserted strings.
+  - Fix: the regions of past cycles were never forgotten (old_faces\_ and
+  old_gazes\_ grew every cycle, all removed again every cycle).
+  - README (facts, attention test, parameters), CHANGELOG.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Séverin Lemaignan
+
 * faces: perspective-taking facts in the ontology's terms
   - `<agent> oro:sees <X>` for what is in the agent's gaze cone, instead of
     `<X> isInFoV gaze_<face id>` (not an oro property, reversed, with a region
