@@ -2,8 +2,8 @@
 Changelog for package remap_plugin_faces
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.5.0 (2026-11-27)
+------------------
 * faces: gaze cone length/aperture parameters (plugin/faces/gaze_length, gaze_aperture)
   The cone was hard-coded at 2 m: rebuilt every cycle, its volume (~ length^3)
   dominates the grid at fine voxel sizes (a table-top at 2 cm voxels: hundreds
