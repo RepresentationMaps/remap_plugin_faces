@@ -2,6 +2,32 @@
 Changelog for package remap_plugin_faces
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* faces: perspective-taking facts in the ontology's terms
+  - `<agent> oro:sees <X>` for what is in the agent's gaze cone, instead of
+    `<X> isInFoV gaze_<face id>` (not an oro property, reversed, with a region
+    as its object);
+  - `<agent> oro:looksAt <X>`: the one seen entity nearest the gaze axis,
+    within the new `plugin/faces/attention_aperture` (0.25 rad full angle).
+    A read-only probe of the map's voxels in that narrow cone (no new region);
+    among entities the axis goes through, the nearest (occluding) one;
+  - `<agent> rdf:type oro:Human`, once;
+  - agents are named after the ROS4HRI person id when the face is associated
+    with a tracked person, the face id otherwise; the regions too
+    (`face_<agent>`, `gaze_<agent>`);
+  - agent-to-agent facts: `face_<bob>` in alice's cone -> `alice oro:sees bob`;
+    the robot's presence voxel, or its camera (gaze_<robot>'s apex, from
+    `plugin/robot/robot_name`/`gaze_frame`), in it -> `alice oro:sees reachy`;
+  - region-only entities (`gaze_*`, `face_*`) are never objects; an agent
+    never sees itself;
+  - incremental revision on the fact strings themselves: retractions are
+    exactly the asserted strings.
+* faces: fix the regions of the last cycle never being forgotten
+  (`old_faces_`/`old_gazes_` grew by one entry per face every cycle, each
+  removed again every cycle).
+* README
+
 0.5.0 (2026-11-27)
 ------------------
 * faces: gaze cone length/aperture parameters (plugin/faces/gaze_length, gaze_aperture)

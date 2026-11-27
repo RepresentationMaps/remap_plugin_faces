@@ -21,6 +21,8 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <optional>
+#include <set>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -39,25 +41,42 @@ namespace plugins
 class PluginFaces : public SemanticPlugin
 {
 private:
-  std::vector<std::string> regions_;
+  // A human agent, as seen this cycle. `id` is the ROS4HRI person id when the
+  // face is associated with a tracked person, the face id otherwise; the
+  // regions are named after it: face_<id> (head sphere), gaze_<id> (cone).
+  struct Agent
+  {
+    std::string id;
+    openvdb::Vec3d head;
+    bool has_gaze = false;
+    openvdb::Vec3d eye;
+    openvdb::Vec3d axis;   // unit
+  };
 
   rclcpp::Executor::SharedPtr hri_executor_;
   rclcpp::Node::SharedPtr hri_node_;
   std::shared_ptr<hri::HRIListener> hri_listener_;
 
-  std::vector<std::string> old_faces_;
-  std::vector<std::string> old_gazes_;
+  // regions inserted in the last run(), removed at the next one
+  std::vector<std::string> old_regions_;
+  std::map<std::string, Agent> agents_;
 
+  // the robot's camera (gaze_<robot>'s apex), to tell when a human sees it
   std::shared_ptr<tf2_ros::Buffer> tf_buffer_;
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
-
+  bool robot_params_read_ = false;
+  std::string robot_name_;
   std::string robot_gaze_frame_;
+  std::optional<openvdb::Vec3d> robot_camera_;
 
-  std::map<std::string, std::unordered_set<std::string>> in_fov_entities_;
+  std::set<std::string> facts_;          // currently asserted (sees/looksAt)
+  std::set<std::string> typed_agents_;   // `<id> rdf:type oro:Human` asserted
 
   void representGaze(
     const geometry_msgs::msg::TransformStamped & gaze_transform,
     const std::string & gaze_id);
+
+  void readRobotParameters();
 
 public:
   PluginFaces();
@@ -72,6 +91,7 @@ public:
 
   double gaze_length_ = 2.0;
   double gaze_aperture_ = 0.7;
+  double attention_aperture_ = 0.25;
 };
 }    // namespace plugins
 }  // namespace remap
