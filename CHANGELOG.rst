@@ -2,6 +2,15 @@
 Changelog for package remap_plugin_faces
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* faces: gaze cone length/aperture parameters (plugin/faces/gaze_length, gaze_aperture)
+  The cone was hard-coded at 2 m: rebuilt every cycle, its volume (~ length^3)
+  dominates the grid at fine voxel sizes (a table-top at 2 cm voxels: hundreds
+  of thousands of voxels per person). Defaults unchanged (2.0 m, 0.7 rad).
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Séverin Lemaignan
+
 0.4.2 (2026-08-27)
 ------------------
 * compat lyrical
